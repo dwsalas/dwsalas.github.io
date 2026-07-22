@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Don Werner Salas | Cybersecurity Student</title>
+<style>
+  :root {
+    --accent: #7F77DD;
+    --accent-dark: #534AB7;
+    --teal: #1D9E75;
+    --coral: #D85A30;
+    --bg: #0D0D1A;
+    --text: #F0EFF8;
+    --text-muted: #9896C8;
+    --border: rgba(127,119,221,0.2);
+    --card: rgba(26,26,53,0.8);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(13,13,26,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-logo { font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 80px 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(127,119,221,0.11) 0%, transparent 70%); pointer-events: none; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(127,119,221,0.15); color: #AFA9EC; font-size: 0.73rem; font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: .05em; border: 1px solid rgba(127,119,221,0.25); }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 1rem; }
+  .grad { background: linear-gradient(135deg, var(--accent) 0%, #5DCAA5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 2.5rem; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 11px 26px; border-radius: 10px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all .2s; }
+  .btn-p { background: var(--accent); color: #fff; }
+  .btn-p:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-o { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-o:hover { border-color: var(--accent); color: var(--accent); }
+
+  section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+  .label { font-size: 0.7rem; font-weight: 700; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; margin-bottom: .6rem; }
+  h2 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2.25rem; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
+  .card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: .4rem; color: var(--accent); }
+  .card p { font-size: 0.85rem; color: var(--text-muted); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+  .sg { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; }
+  .sg-title { font-size: 0.7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: .9rem; }
+  .tag { display: inline-block; background: rgba(127,119,221,0.1); color: var(--accent); font-size: 0.75rem; padding: 3px 9px; border-radius: 6px; margin: 2px; border: 1px solid rgba(127,119,221,0.2); }
+
+  .tl { position: relative; }
+  .tl::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: var(--border); }
+  .tl-item { padding-left: 1.75rem; position: relative; margin-bottom: 2rem; }
+  .tl-item::before { content: ''; position: absolute; left: -4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .tl-date { font-size: 0.72rem; color: var(--text-muted); margin-bottom: .2rem; }
+  .tl-title { font-size: 0.95rem; font-weight: 600; margin-bottom: .2rem; }
+  .tl-co { font-size: 0.85rem; color: var(--accent); margin-bottom: .4rem; }
+  .tl-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+  .pg { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .pc { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; transition: border-color .2s, transform .2s; }
+  .pc:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .pc-icon { font-size: 1.5rem; margin-bottom: .9rem; }
+  .pc h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: .4rem; }
+  .pc p { font-size: 0.83rem; color: var(--text-muted); margin-bottom: .9rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .t-pu { background: rgba(127,119,221,0.15); color: #AFA9EC; border: 1px solid rgba(127,119,221,0.2); font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; }
+  .t-te { background: rgba(29,158,117,0.15); color: #5DCAA5; border: 1px solid rgba(29,158,117,0.2); font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; }
+  .t-co { background: rgba(216,90,48,0.15); color: #F0997B; border: 1px solid rgba(216,90,48,0.2); font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; }
+
+  .bg { display: grid; gap: .9rem; }
+  .bc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; display: flex; gap: 1.25rem; transition: border-color .2s; }
+  .bc:hover { border-color: var(--accent); }
+  .bc-left { min-width: 80px; }
+  .bc-date { font-size: 0.7rem; color: var(--text-muted); margin-bottom: .3rem; }
+  .bc-readtime { font-size: 0.7rem; color: var(--text-muted); }
+  .bc h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: .3rem; }
+  .bc p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: .5rem; }
+  .btag { font-size: 0.68rem; padding: 2px 8px; border-radius: 5px; background: rgba(127,119,221,0.15); color: #AFA9EC; border: 1px solid rgba(127,119,221,0.2); }
+
+  .cbox { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 3rem; text-align: center; }
+  .cbox p { color: var(--text-muted); margin-bottom: 2rem; }
+  .clinks { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .cl { display: flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); transition: all .2s; }
+  .cl:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.78rem; border-top: 1px solid var(--border); }
+
+  @media (max-width: 640px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .bc { flex-direction: column; gap: .75rem; }
+    .bc-left { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Don Werner Salas</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="badge">Open to Fall 2026 Co-op</div>
+    <h1>Hi, I'm <span class="grad">Don Werner</span></h1>
+    <p>Cybersecurity student at Seneca Polytechnic. I like breaking things (ethically), understanding how systems work, and building a career in security.</p>
+    <div class="btns">
+      <a href="#projects" class="btn btn-p">See My Work</a>
+      <a href="#contact" class="btn btn-o">Get In Touch</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="label">About Me</div>
+  <h2>A little about me</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Education</h3>
+      <p>Third year of Honours Bachelor of IT in Cybersecurity at Seneca Polytechnic (2024 to 2027). I also completed a Computer Systems Technician diploma at Seneca, which gave me advanced standing and a solid hands-on IT base going into my degree. Current GPA: 3.5.</p>
+    </div>
+    <div class="card">
+      <h3>Work Experience</h3>
+      <p>Dietary Aide at Sunnybrook Health Sciences Centre, managing meal service for 150+ residents daily with 99% accuracy. Previously worked as a server at a retirement home and did a Computer Technician co-op in high school where I got hands-on with hardware and Windows installs.</p>
+    </div>
+    <div class="card">
+      <h3>What I'm Into</h3>
+      <p>Vulnerability research, web app security, GRC frameworks, DFIR, and network security. I genuinely enjoy finding the gaps that get overlooked and understanding the "why" behind every exploit. Also curious about how AI is changing the threat landscape right now.</p>
+    </div>
+    <div class="card">
+      <h3>Location and Availability</h3>
+      <p>Based in North York, ON. Open to roles across the Greater Toronto Area for Fall 2026, starting September 2026. Valid G licence and access to a vehicle. Registered in Seneca's co-op program.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="label">Technical Skills</div>
+  <h2>What I work with</h2>
+  <div class="skills-grid">
+    <div class="sg">
+      <div class="sg-title">Cybersecurity</div>
+      <span class="tag">Vulnerability Analysis</span>
+      <span class="tag">Penetration Testing</span>
+      <span class="tag">DFIR</span>
+      <span class="tag">Network Security</span>
+      <span class="tag">Endpoint Security</span>
+      <span class="tag">Web App Security</span>
+      <span class="tag">Burp Suite</span>
+      <span class="tag">SIEM / Splunk / Sentinel</span>
+      <span class="tag">EDR</span>
+    </div>
+    <div class="sg">
+      <div class="sg-title">GRC and Frameworks</div>
+      <span class="tag">NIST CSF</span>
+      <span class="tag">NIST SP800-53</span>
+      <span class="tag">ISO 27001</span>
+      <span class="tag">CIS Controls</span>
+      <span class="tag">SOC 2</span>
+      <span class="tag">Zero Trust</span>
+      <span class="tag">Risk Assessment</span>
+      <span class="tag">Security Awareness</span>
+    </div>
+    <div class="sg">
+      <div class="sg-title">Infrastructure</div>
+      <span class="tag">Windows OS / AD</span>
+      <span class="tag">Azure AD</span>
+      <span class="tag">Linux / Unix</span>
+      <span class="tag">AWS</span>
+      <span class="tag">VMware</span>
+      <span class="tag">TCP/IP / DNS</span>
+      <span class="tag">Firewalls / VPN</span>
+      <span class="tag">Cisco Packet Tracer</span>
+      <span class="tag">Routers / Switches</span>
+    </div>
+    <div class="sg">
+      <div class="sg-title">Tools and Platforms</div>
+      <span class="tag">Microsoft 365</span>
+      <span class="tag">SharePoint</span>
+      <span class="tag">Power BI</span>
+      <span class="tag">ServiceNow</span>
+      <span class="tag">Visio</span>
+      <span class="tag">Excel / PowerPoint</span>
+      <span class="tag">Google Suite</span>
+      <span class="tag">GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="label">Experience</div>
+  <h2>Where I've worked</h2>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-date">Sept 2023 to Present</div>
+      <div class="tl-title">Dietary Aide</div>
+      <div class="tl-co">Sunnybrook Health Sciences Centre, North York ON</div>
+      <div class="tl-desc">Handle meal service for 150+ residents every day. Coordinate with dietitians and kitchen staff to manage complex dietary requirements across different units. Consistently hit 99% meal accuracy and a 95% satisfaction rate while managing a high-volume environment.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Jan 2022 to Apr 2023</div>
+      <div class="tl-title">Server</div>
+      <div class="tl-co">Canterbury Place Retirement Homes, Toronto ON</div>
+      <div class="tl-desc">Provided meal service to residents and built real relationships with them day to day. Kept dining areas organized and worked with kitchen staff to keep service running smoothly.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Jul 2021 to Sept 2021</div>
+      <div class="tl-title">Factory Worker</div>
+      <div class="tl-co">John Vince Factory, North York ON</div>
+      <div class="tl-desc">Handled packaging and labeling of finished products. Hit production targets as part of a team in a fast-moving, high-volume environment.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Mar 2020 to Apr 2020</div>
+      <div class="tl-title">Computer Technician Assistant</div>
+      <div class="tl-co">High School Co-op, Toronto ON</div>
+      <div class="tl-desc">Installed and configured Windows OS on multiple machines. Worked hands-on with desktops, laptops, cell phones, and TV boxes. Installed and removed hardware including RAM, motherboards, and peripherals.</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="label">Projects</div>
+  <h2>Things I have worked on</h2>
+  <div class="pg">
+    <div class="pc">
+      <div class="pc-icon">🔍</div>
+      <h3>Firefly III Vulnerability Research</h3>
+      <p>Found an unauthenticated /install endpoint in the open-source Firefly III personal finance app using Burp Suite. The endpoint had no rate limiting, making it vulnerable to a Denial-of-Service attack. Documented findings and proposed remediation steps as part of a group security assessment at Seneca.</p>
+      <div class="tags">
+        <span class="t-pu">Burp Suite</span>
+        <span class="t-te">Web App Security</span>
+        <span class="t-co">DoS</span>
+        <span class="t-pu">Unauthenticated Endpoint</span>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">🌐</div>
+      <h3>Network Security Labs</h3>
+      <p>Configured and secured networks in lab environments using Cisco Packet Tracer. Covered routing, switching, VLAN segmentation, ACLs, firewall rule setup, VPN tunnels, and intrusion detection concepts. Troubleshot connectivity issues across multi-layer network topologies.</p>
+      <div class="tags">
+        <span class="t-te">Cisco Packet Tracer</span>
+        <span class="t-pu">VLANs / ACLs</span>
+        <span class="t-te">Firewalls</span>
+        <span class="t-co">TCP/IP</span>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">☁️</div>
+      <h3>Cloud Security and IAM Labs</h3>
+      <p>Academic work covering cloud security across AWS and Azure, including identity and access management, Azure AD / Entra ID, role-based access control, endpoint protection policies, and security monitoring with Microsoft Sentinel. Applied Zero Trust principles to architecture design exercises.</p>
+      <div class="tags">
+        <span class="t-co">AWS</span>
+        <span class="t-co">Azure</span>
+        <span class="t-pu">Sentinel / SIEM</span>
+        <span class="t-te">IAM / RBAC</span>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">📋</div>
+      <h3>GRC Framework Research and Application</h3>
+      <p>Studied and applied NIST CSF, NIST SP800-53, ISO 27001, and CIS Controls across multiple coursework projects. Mapped security controls to real-world scenarios, performed risk assessments, and documented policy gaps as part of security assessment and compliance coursework.</p>
+      <div class="tags">
+        <span class="t-pu">NIST CSF</span>
+        <span class="t-pu">ISO 27001</span>
+        <span class="t-te">CIS Controls</span>
+        <span class="t-co">Risk Assessment</span>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">🔐</div>
+      <h3>DFIR and Incident Response Labs</h3>
+      <p>Hands-on coursework in Digital Forensics and Incident Response covering triage, containment, evidence collection, chain of custody, log analysis, and recovery. Practiced identifying indicators of compromise and documenting incident timelines in structured reports.</p>
+      <div class="tags">
+        <span class="t-co">DFIR</span>
+        <span class="t-pu">Log Analysis</span>
+        <span class="t-te">Incident Response</span>
+        <span class="t-pu">Forensics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="label">Blog</div>
+  <h2>Writeups and thoughts</h2>
+  <div class="bg">
+    <div class="bc">
+      <div class="bc-left">
+        <div class="bc-date">Jul 2026</div>
+        <div class="bc-readtime">5 min read</div>
+      </div>
+      <div>
+        <h3>How I found a DoS vulnerability in Firefly III using Burp Suite</h3>
+        <p>A walkthrough of the unauthenticated /install endpoint my team discovered, what we tested, and what it means from a real security standpoint. Spoiler: the fix is simpler than you think.</p>
+        <span class="btag">Penetration Testing</span>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-left">
+        <div class="bc-date">Jul 2026</div>
+        <div class="bc-readtime">6 min read</div>
+      </div>
+      <div>
+        <h3>AI-powered attacks are real now and here is what that actually means</h3>
+        <p>Cybercriminals are using AI to automate vulnerability discovery and run phishing at scale. Global security spending is hitting $240 billion in 2026 partly because of this shift. Here is what it looks like in practice and why it matters for people just starting out in security.</p>
+        <span class="btag">AI and Security</span>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-left">
+        <div class="bc-date">Jul 2026</div>
+        <div class="bc-readtime">4 min read</div>
+      </div>
+      <div>
+        <h3>NIST CSF explained without the jargon</h3>
+        <p>Most explanations of the NIST Cybersecurity Framework are written for people who already know what it is. This one is not. A plain breakdown of Identify, Protect, Detect, Respond, and Recover with examples a student can actually use.</p>
+        <span class="btag">GRC</span>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-left">
+        <div class="bc-date">Jul 2026</div>
+        <div class="bc-readtime">7 min read</div>
+      </div>
+      <div>
+        <h3>Zero Trust is not a product, it is a mindset</h3>
+        <p>Every vendor claims their tool "enables Zero Trust" but the concept is way simpler and more important than any single product. Here is what it actually means, why identity is now the perimeter, and how it connects to what you learn in a cybersecurity degree.</p>
+        <span class="btag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-left">
+        <div class="bc-date">Jul 2026</div>
+        <div class="bc-readtime">5 min read</div>
+      </div>
+      <div>
+        <h3>What I learned applying to 50+ co-op jobs as a cybersecurity student</h3>
+        <p>Honest lessons from a long co-op search across financial services, government, utilities, and tech. What worked, what did not, and how to write applications that actually sound like you wrote them.</p>
+        <span class="btag">Career</span>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-left">
+        <div class="bc-date">Coming soon</div>
+        <div class="bc-readtime">6 min read</div>
+      </div>
+      <div>
+        <h3>Windows 11 migration from a security perspective</h3>
+        <p>Most coverage focuses on hardware compatibility. But there is a lot happening on the security side too, including TPM 2.0, Secure Boot, and what happens to applications using deprecated APIs.</p>
+        <span class="btag">IT Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cbox">
+    <div class="label" style="text-align:center;">Contact</div>
+    <h2 style="margin-bottom:.75rem;">Let's connect</h2>
+    <p>Looking for a Fall 2026 co-op in cybersecurity, IT, or cloud. Send me a message anytime.</p>
+    <div class="clinks">
+      <a href="mailto:wernersalas23@gmail.com" class="cl">✉ wernersalas23@gmail.com</a>
+      <a href="https://www.linkedin.com/in/don-werner-salas-36b668250" target="_blank" class="cl">LinkedIn</a>
+      <a href="https://github.com/dwsalas" target="_blank" class="cl">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>2026 Don Werner Salas</p>
+</footer>
+
+</body>
+</html>
